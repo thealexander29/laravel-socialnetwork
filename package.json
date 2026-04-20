@@ -17,6 +17,7 @@
     },
     "dependencies": {
         "@vitejs/plugin-vue": "^6.0.6",
+        "axios": "^1.15.1",
         "vue-router": "^5.0.4"
     }
 }
