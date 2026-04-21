@@ -27,7 +27,6 @@ export default {
         login() {
             axios.get('/sanctum/csrf-cookie')
             .then(response => {
-                console.log(response);
                 axios.post('/login', {email: this.email, password: this.password})
                 .then(r => {
                     const value = `; ${document.cookie}`;
