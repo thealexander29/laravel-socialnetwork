@@ -24,6 +24,7 @@ class PostController extends Controller
             if (isset($imageId)) {
                 $this->processImage($post, $imageId);
             }
+            PostImage::clearStorage();
             DB::commit();
         } catch (Exception $exception) {
             DB::rollBack();
