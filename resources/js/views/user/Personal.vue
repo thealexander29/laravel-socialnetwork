@@ -21,7 +21,7 @@
                 <img :src="image.url" alt="preview">
             </div>
             <div>
-                <a href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border ml-auto">Publish</a>
+                <a @click.prevent="store" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border ml-auto">Publish</a>
             </div>
         </div>
     </div>
@@ -46,6 +46,20 @@ export default {
     },
 
     methods: {
+        store() {
+            const imageId = this.image ? this.image.id : null;
+            axios.post('/api/posts', {
+                title: this.title,
+                content: this.content,
+                image_id: imageId
+            })
+            .then(res => {
+                console.log(res);
+                this.title = '';
+                this.content = '';
+                this.image = null;
+            })
+        },
         selectFile() {
             this.fileInput = this.$refs.file;
             this.fileInput.click();
@@ -54,7 +68,7 @@ export default {
             const file = e.target.files[0];
             const formData = new FormData();
             formData.append('image', file);
-            axios.post('/api/post_image', formData)
+            axios.post('/api/post_images', formData)
             .then(res => {
                 this.image = res.data.data;
             })
