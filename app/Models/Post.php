@@ -17,4 +17,9 @@ class Post extends Model
             ->hasOne(PostImage::class, 'post_id', 'id')
             ->whereNotNull('post_id');
     }
+
+    public function getDateAttribute(): string
+    {
+        return $this->created_at->diffForHumans();
+    }
 }

@@ -8,10 +8,17 @@ use App\Models\Post;
 use App\Models\PostImage;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class PostController extends Controller
 {
+    public function index(): AnonymousResourceCollection
+    {
+        $posts = Post::where('user_id', auth()->id())->latest()->get();
+        return PostResource::collection($posts);
+    }
+
     public function store(StoreRequest $request): PostResource|JsonResponse
     {
         $data = $request->validated();

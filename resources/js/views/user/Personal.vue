@@ -1,6 +1,6 @@
 <template>
     <div class="w-96 mx-auto">
-        <div>
+        <div class="mb-4">
             <div>
                 <input v-model="title" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
             </div>
@@ -24,28 +24,39 @@
                 <a @click.prevent="store" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border ml-auto">Publish</a>
             </div>
         </div>
+        <div v-if="posts">
+            <h1 class="mb-8 pb-8 border-b border-gray-400">Posts</h1>
+            <div v-for="post in posts" class="mb-8 pb-8 border-b border-gray-400">
+                <h1 class="text-xl">{{ post.title }}</h1>
+                <img v-if="post.image_url" class="my-3 mx-auto" :src="post.image_url" :alt="post.title"/>
+                <p>{{ post.content }}</p>
+                <p class="text-right text-slate-500 text-sm mt-2">{{ post.date }}</p>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
 export default {
     name: "Personal",
-
     data() {
         return {
-            'title': '',
-            'content': '',
-            'image': null,
+            title: '',
+            content: '',
+            image: null,
+            posts: [],
         }
     },
-
-    components: {
-    },
-
     mounted() {
+        this.getPosts();
     },
-
     methods: {
+        getPosts() {
+            axios.get('/api/posts')
+            .then(res => {
+                this.posts = res.data.data;
+            })
+        },
         store() {
             const imageId = this.image ? this.image.id : null;
             axios.post('/api/posts', {
@@ -58,6 +69,7 @@ export default {
                 this.title = '';
                 this.content = '';
                 this.image = null;
+                this.posts.unshift(res.data.data);
             })
         },
         selectFile() {
