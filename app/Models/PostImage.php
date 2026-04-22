@@ -8,4 +8,9 @@ class PostImage extends Model
 {
     protected $table = 'post_images';
     protected $guarded = false;
+
+    public function getUrlAttribute(): string
+    {
+        return url("storage/{$this->path}");
+    }
 }

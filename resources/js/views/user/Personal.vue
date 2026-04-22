@@ -7,8 +7,21 @@
             <div>
                 <textarea v-model="content" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" placeholder="content"></textarea>
             </div>
+            <div class="flex mb-3 items-center">
+                <div>
+                    <input @change="storeImage" ref="file" type="file" class="hidden">
+                    <a href="#" class="block p-2 w-16 text-center text-sm rounded-3xl bg-sky-500 text-white"
+                       @click.prevent="selectFile()">Image</a>
+                </div>
+                <div v-if="image">
+                    <a @click.prevent="image = null" class="ml-3" href="#">Cancel</a>
+                </div>
+            </div>
+            <div v-if="image" class="ml-3">
+                <img :src="image.url" alt="preview">
+            </div>
             <div>
-                <a href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border">Publish</a>
+                <a href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border ml-auto">Publish</a>
             </div>
         </div>
     </div>
@@ -20,7 +33,9 @@ export default {
 
     data() {
         return {
-
+            'title': '',
+            'content': '',
+            'image': null,
         }
     },
 
@@ -31,7 +46,19 @@ export default {
     },
 
     methods: {
-
+        selectFile() {
+            this.fileInput = this.$refs.file;
+            this.fileInput.click();
+        },
+        storeImage(e) {
+            const file = e.target.files[0];
+            const formData = new FormData();
+            formData.append('image', file);
+            axios.post('/api/post_image', formData)
+            .then(res => {
+                this.image = res.data.data;
+            })
+        }
     }
 }
 </script>
