@@ -38,4 +38,11 @@ class UserController extends Controller
             'is_followed' => count($res['attached'] ?? []) > 0,
         ];
     }
+
+    public function followingPost(): AnonymousResourceCollection
+    {
+        $followedIds = auth()->user()->followings()->get()->pluck('id')->toArray();
+        $posts = Post::whereIn('user_id', $followedIds)->get();
+        return PostResource::collection($posts);
+    }
 }
