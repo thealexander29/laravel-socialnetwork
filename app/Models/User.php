@@ -47,4 +47,14 @@ class User extends Authenticatable
             'following_id'
         );
     }
+
+    public function likedPosts(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Post::class,
+            'liked_posts',
+            'user_id',
+            'post_id'
+        );
+    }
 }

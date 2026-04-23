@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Post\StoreRequest;
 use App\Http\Resources\Post\PostResource;
+use App\Models\LikedPost;
 use App\Models\Post;
 use App\Models\PostImage;
 use Exception;
@@ -16,6 +17,15 @@ class PostController extends Controller
     public function index(): AnonymousResourceCollection
     {
         $posts = Post::where('user_id', auth()->id())->latest()->get();
+        $likedIds = LikedPost::where('user_id', auth()->id())
+            ->get('post_id')
+            ->pluck('post_id')
+            ->toArray();
+        foreach ($posts as $post) {
+            if (in_array($post->id, $likedIds)) {
+                $post->is_liked = true;
+            }
+        }
         return PostResource::collection($posts);
     }
 
@@ -48,5 +58,13 @@ class PostController extends Controller
         $image->update([
             'post_id' => $post->id,
         ]);
+    }
+
+    public function toggleLike(Post $post): array
+    {
+        $res = auth()->user()->likedPosts()->toggle($post->id);
+        return [
+            'is_liked' => count($res['attached'] ?? []) > 0,
+        ];
     }
 }
