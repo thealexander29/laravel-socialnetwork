@@ -14,7 +14,7 @@ axios.interceptors.request.use(config => {
 
 axios.interceptors.response.use({}, err => {
     if (err.response.status === 401 || err.response.status === 419) {
-        App.methods.removeToken();
+        localStorage.removeItem('x_xsrf_token');
         router.push({name: 'auth.login'});
     }
     return Promise.reject(err);
