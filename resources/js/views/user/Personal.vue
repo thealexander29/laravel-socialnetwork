@@ -21,7 +21,7 @@
                 <img :src="image.url" alt="preview">
             </div>
             <div>
-                <a @click.prevent="store" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white hover:bg-white hover:border hover:border-green-600 hover:text-green-600 box-border ml-auto">Publish</a>
+                <a @click.prevent="store" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white  border border-green-600 hover:bg-white hover:text-green-600 box-border ml-auto">Publish</a>
             </div>
         </div>
         <div v-if="posts">
