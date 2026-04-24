@@ -51,6 +51,14 @@
                 <a @click.prevent="repost(post)" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white  border border-green-600 hover:bg-white hover:text-green-600 box-border ml-auto">Publish</a>
             </div>
         </div>
+        <div class="mt-4">
+            <div class="mb-3">
+                <input v-model="body" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
+            </div>
+            <div>
+                <a @click.prevent="storeComment(post)" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white  border border-green-600 hover:bg-white hover:text-green-600 box-border ml-auto">Comment</a>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -64,17 +72,24 @@ export default {
         return {
             title: '',
             content: '',
+            body: '',
             is_repost: false,
             repostedId: null,
         }
     },
     methods: {
         toggleLike(post) {
-            console.log(post);
             axios.get(`/api/posts/${post.id}/toggle_like`)
             .then(res => {
                 post.is_liked = res.data.is_liked;
                 post.likes_count = res.data.likes_count;
+            })
+        },
+        storeComment(post) {
+            axios.post(`/api/posts/${post.id}/comment`, {body: this.body})
+            .then(res => {
+                this.body = '';
+                console.log(res);
             })
         },
         openRepost() {

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Post\CommentRequest;
 use App\Http\Requests\Post\RepostRequest;
 use App\Http\Requests\Post\StoreRequest;
+use App\Http\Resources\Comment\CommentResource;
 use App\Http\Resources\Post\PostResource;
+use App\Models\Comment;
 use App\Models\LikedPost;
 use App\Models\Post;
 use App\Models\PostImage;
@@ -77,5 +80,14 @@ class PostController extends Controller
             'is_liked'    => count($res['attached'] ?? []) > 0,
             'likes_count' => $post->likedUsers->count(),
         ];
+    }
+
+    public function comment(Post $post, CommentRequest $request): CommentResource
+    {
+        $data = $request->validated();
+        $data['post_id'] = $post->id;
+        $data['user_id'] = auth()->id();
+        $comment = Comment::create($data);
+        return new CommentResource($comment);
     }
 }
