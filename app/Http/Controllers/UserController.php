@@ -46,8 +46,11 @@ class UserController extends Controller
     public function followingPost(): AnonymousResourceCollection
     {
         $followedIds = auth()->user()->followings()->get()->pluck('id')->toArray();
-        $posts = Post::whereIn('user_id', $followedIds)->latest()->get();
-        $posts = $this->prepareLikedPosts($posts);
+        $likedIds = LikedPost::where('user_id', auth()->id())
+            ->get('post_id')
+            ->pluck('post_id')
+            ->toArray();
+        $posts = Post::whereIn('user_id', $followedIds)->whereNotIn('id', $likedIds)->latest()->get();
         return PostResource::collection($posts);
     }
 
