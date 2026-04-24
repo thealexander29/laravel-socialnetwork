@@ -63,8 +63,10 @@ class PostController extends Controller
     public function toggleLike(Post $post): array
     {
         $res = auth()->user()->likedPosts()->toggle($post->id);
+        $post = $post->fresh();
         return [
-            'is_liked' => count($res['attached'] ?? []) > 0,
+            'is_liked'    => count($res['attached'] ?? []) > 0,
+            'likes_count' => $post->likedUsers->count(),
         ];
     }
 }
