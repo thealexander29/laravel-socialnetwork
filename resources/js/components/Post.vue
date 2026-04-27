@@ -41,11 +41,17 @@
             <p class="text-right text-slate-500 text-sm">{{ post.date }}</p>
         </div>
         <div v-if="is_repost" class="mt-4">
-            <div>
-                <input v-model="title" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
+            <div class="mb-3">
+                <input v-model="title" class="w-96 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
+                <div v-if="errorsRepost.title">
+                    <p v-for="error in errorsRepost.title" class="text-sm mt-2 text-red-500">{{ error }}</p>
+                </div>
             </div>
-            <div>
-                <textarea v-model="content" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" placeholder="content"></textarea>
+            <div class="mb-3">
+                <textarea v-model="content" class="w-96 rounded-3xl border border-slate-300 p-2" placeholder="content"></textarea>
+                <div v-if="errorsRepost.content">
+                    <p v-for="error in errorsRepost.content" class="text-sm mt-2 text-red-500">{{ error }}</p>
+                </div>
             </div>
             <div>
                 <a @click.prevent="repost(post)" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white  border border-green-600 hover:bg-white hover:text-green-600 box-border ml-auto">Publish</a>
@@ -54,6 +60,9 @@
         <div class="mt-4">
             <div class="mb-3">
                 <input v-model="body" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
+                <div v-if="errorsComment.body">
+                    <p v-for="error in errorsComment.body" class="text-sm text-red-500">{{ error }}</p>
+                </div>
             </div>
             <div>
                 <a @click.prevent="storeComment(post)" href="#" class="block p-2 w-32 text-center rounded-3xl bg-green-600 text-white  border border-green-600 hover:bg-white hover:text-green-600 box-border ml-auto">Comment</a>
@@ -75,6 +84,8 @@ export default {
             body: '',
             is_repost: false,
             repostedId: null,
+            errorsRepost: [],
+            errorsComment: [],
         }
     },
     methods: {
@@ -86,10 +97,14 @@ export default {
             })
         },
         storeComment(post) {
+            this.errorsComment = [];
             axios.post(`/api/posts/${post.id}/comment`, {body: this.body})
             .then(res => {
                 this.body = '';
                 console.log(res);
+            })
+            .catch( e => {
+                this.errorsComment = e.response.data.errors
             })
         },
         openRepost() {
@@ -102,6 +117,7 @@ export default {
             if (this.isPersonal()) {
                 return;
             }
+            this.errorsRepost = [];
             axios.post(`/api/posts/${post.id}/repost`, {
                 title: this.title,
                 content: this.content,
@@ -109,6 +125,9 @@ export default {
             .then(res => {
                 this.title = '';
                 this.content = '';
+            })
+            .catch( e => {
+                this.errorsRepost = e.response.data.errors
             })
         },
         isPersonal() {

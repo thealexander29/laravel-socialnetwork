@@ -2,15 +2,15 @@
     <div class="w-96 mx-auto">
         <div class="mb-4">
             <div class="mb-3">
-                <input v-model="title" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
+                <input v-model="title" class="w-96 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
                 <div v-if="errors.title">
                     <p v-for="error in errors.title" class="text-sm mt-2 text-red-500">{{ error }}</p>
                 </div>
             </div>
             <div class="mb-3">
-                <textarea v-model="content" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" placeholder="content"></textarea>
+                <textarea v-model="content" class="w-96 rounded-3xl border border-slate-300 p-2" placeholder="content"></textarea>
                 <div v-if="errors.content">
-                    <p v-for="error in errors.content" class="text-sm mb-2 text-red-500">{{ error }}</p>
+                    <p v-for="error in errors.content" class="text-sm mt-2 text-red-500">{{ error }}</p>
                 </div>
             </div>
             <div class="flex mb-3 items-center">
@@ -64,6 +64,7 @@ export default {
             })
         },
         store() {
+            this.errors = [];
             const imageId = this.image ? this.image.id : null;
             axios.post('/api/posts', {
                 title: this.title,
