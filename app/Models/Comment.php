@@ -9,7 +9,7 @@ class Comment extends Model
 {
     protected $table = 'comments';
     protected $guarded = false;
-    protected $with = ['user'];
+    protected $with = ['user', 'parent'];
 
     public function user(): BelongsTo
     {
@@ -19,5 +19,10 @@ class Comment extends Model
     public function getDateAttribute(): string
     {
         return $this->created_at->diffForHumans();
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id', 'id');
     }
 }

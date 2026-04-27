@@ -16,10 +16,11 @@ class CommentResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'   => $this->id,
-            'body' => $this->body,
-            'user' => new UserResource($this->user),
-            'date' => $this->date,
+            'id'                => $this->id,
+            'body'              => $this->body,
+            'user'              => new UserResource($this->user),
+            'date'              => $this->date,
+            'answered_for_user' => $this->parent?->user->name,
         ];
     }
 }
