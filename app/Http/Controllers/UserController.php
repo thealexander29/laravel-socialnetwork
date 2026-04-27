@@ -30,7 +30,7 @@ class UserController extends Controller
 
     public function post(User $user): AnonymousResourceCollection
     {
-        $posts = $user->posts()->latest()->get();
+        $posts = $user->posts()->withCount('repostedByPosts')->latest()->get();
         $posts = $this->prepareLikedPosts($posts);
         return PostResource::collection($posts);
     }
@@ -50,7 +50,11 @@ class UserController extends Controller
             ->get('post_id')
             ->pluck('post_id')
             ->toArray();
-        $posts = Post::whereIn('user_id', $followedIds)->whereNotIn('id', $likedIds)->latest()->get();
+        $posts = Post::whereIn('user_id', $followedIds)
+            ->whereNotIn('id', $likedIds)
+            ->withCount('repostedByPosts')
+            ->latest()
+            ->get();
         return PostResource::collection($posts);
     }
 
