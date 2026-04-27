@@ -73,9 +73,9 @@
         </div>
         <div class="mt-4">
             <div class="mb-3">
-                <div class="flex items-center">
-                    <p v-if="comment" class="mr-2">Answered for {{ comment.user.name }}</p>
-                    <p v-if="comment" @click="comment = null" class="cursor-pointer text-sm text-sky-400">Cancel</p>
+                <div class="flex items-center" v-if="comment">
+                    <p class="mr-2">Answered for {{ comment.user.name }}</p>
+                    <p @click="comment = null" class="cursor-pointer text-sm text-sky-400">Cancel</p>
                 </div>
                 <input v-model="body" class="w-96 mb-3 rounded-3xl border border-slate-300 p-2" type="text" placeholder="title">
                 <div v-if="errorsComment.body">
@@ -122,7 +122,7 @@ export default {
         },
         storeComment(post) {
             this.errorsComment = [];
-            axios.post(`/api/posts/${post.id}/comment`, {body: this.body, parent_id: this.comment.id})
+            axios.post(`/api/posts/${post.id}/comment`, {body: this.body, parent_id: this.comment?.id})
             .then(res => {
                 this.body = '';
                 this.comments.unshift(res.data.data);
