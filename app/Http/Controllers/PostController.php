@@ -90,4 +90,10 @@ class PostController extends Controller
         $comment = Comment::create($data);
         return new CommentResource($comment);
     }
+
+    public function commentList(Post $post): AnonymousResourceCollection
+    {
+        $comments = $post->comments()->latest()->get();
+        return CommentResource::collection($comments);
+    }
 }
