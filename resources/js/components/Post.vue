@@ -1,10 +1,12 @@
 <template>
     <div class="mb-8 pb-8 border-b border-gray-400">
         <h1 class="text-xl">{{ post.title }}</h1>
+        <router-link class="text-sm text-gray-800" :to="{name: 'user.show', params: {id: post.user.id}}">{{ post.user.name }}</router-link>
         <img v-if="post.image_url" class="my-3 mx-auto" :src="post.image_url" :alt="post.title"/>
         <p>{{ post.content }}</p>
         <div v-if="post.reposted_post" class="bg-gray-100 p-4 my-4 border border-gray-200">
             <h1 class="text-xl">{{ post.reposted_post.title }}</h1>
+            <router-link class="text-sm text-gray-800" :to="{name: 'user.show', params: {id: post.reposted_post.user.id}}">{{ post.reposted_post.user.name }}</router-link>
             <img v-if="post.reposted_post.image_url" class="my-3 mx-auto" :src="post.reposted_post.image_url" :alt="post.reposted_post.title"/>
             <p>{{ post.reposted_post.content }}</p>
         </div>
@@ -58,8 +60,8 @@
             </div>
         </div>
         <div v-if="post.comments_count > 0" class="mt-4">
-            <p v-if="isShowed === false" @click="getComments(post)">Show {{ post.comments_count }} comments</p>
-            <p v-if="isShowed" @click="isShowed = false">Close</p>
+            <p class="cursor-pointer" v-if="isShowed === false" @click="getComments(post)">Show {{ post.comments_count }} comments</p>
+            <p class="cursor-pointer" v-if="isShowed" @click="isShowed = false">Close</p>
             <div v-if="comments && isShowed">
                 <div v-for="comment in comments" class="mt-4 pt-4 border-t border-gray-300">
                     <div class="flex mb-2">
