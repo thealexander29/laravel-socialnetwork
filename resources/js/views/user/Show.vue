@@ -11,6 +11,7 @@
 <script>
 import Post from "../../components/Post.vue";
 import Stat from "../../components/Stat.vue";
+
 export default {
     name: "Show",
     components: {
