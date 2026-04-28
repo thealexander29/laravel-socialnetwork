@@ -14,7 +14,7 @@
                            user.is_followed ? 'bg-white text-sky-500 border border-sky-500' : 'bg-sky-500 text-white'
                        ]"
                        href="#"
-                    >Follow</a>
+                    >{{ user.is_followed ? 'Unfollowed' : 'Follow' }}</a>
                 </div>
             </div>
         </div>

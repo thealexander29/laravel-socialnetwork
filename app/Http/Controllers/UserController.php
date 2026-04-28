@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\User\StatRequest;
 use App\Http\Resources\Post\PostResource;
 use App\Http\Resources\User\UserResource;
 use App\Models\LikedPost;
@@ -9,6 +10,7 @@ use App\Models\Post;
 use App\Models\SubscriberFollowing;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class UserController extends Controller
@@ -70,5 +72,18 @@ class UserController extends Controller
             }
         }
         return $posts;
+    }
+
+    public function stat(StatRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+        $userId = isset($data['user_id']) ? (int)$data['user_id'] : auth()->id();
+        $postIds = Post::where('user_id', $userId)->get('id')->pluck('id')->toArray();
+        return response()->json(['data' => [
+            'subscribers_count' => SubscriberFollowing::where('following_id', $userId)->count(),
+            'followings_count'  => SubscriberFollowing::where('subscriber_id', $userId)->count(),
+            'likes_count'       => LikedPost::whereIn('post_id', $postIds)->count(),
+            'posts_count'       => count($postIds),
+        ]]);
     }
 }
