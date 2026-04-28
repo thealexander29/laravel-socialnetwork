@@ -130,7 +130,7 @@ export default {
                 this.comments.unshift(res.data.data);
                 this.comment = null;
                 post.comments_count++;
-                this.isShowed = true
+                this.isShowed = true;
             })
             .catch( e => {
                 this.errorsComment = e.response.data.errors
@@ -139,8 +139,8 @@ export default {
         getComments(post) {
             axios.get(`/api/posts/${post.id}/comment`)
             .then(res => {
-                this.comments = res.data.data
-                this.isShowed = true
+                this.comments = res.data.data;
+                this.isShowed = true;
             })
         },
         openRepost() {
