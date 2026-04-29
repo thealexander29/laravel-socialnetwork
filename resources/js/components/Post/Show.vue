@@ -74,7 +74,6 @@ export default {
     data() {
         return {
             isRepost: false,
-            repostedId: null,
             comments: [],
             isShowComments: false,
             parentComment: null,
