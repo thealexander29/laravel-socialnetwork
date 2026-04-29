@@ -7,93 +7,50 @@ use App\Http\Requests\Post\RepostRequest;
 use App\Http\Requests\Post\StoreRequest;
 use App\Http\Resources\Comment\CommentResource;
 use App\Http\Resources\Post\PostResource;
-use App\Models\Comment;
-use App\Models\LikedPost;
 use App\Models\Post;
-use App\Models\PostImage;
-use Exception;
+use App\Services\Comment\CommentService;
+use App\Services\Post\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 
 class PostController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $posts = Post::where('user_id', auth()->id())->withCount('repostedByPosts')->latest()->get();
-        $likedIds = LikedPost::where('user_id', auth()->id())
-            ->get('post_id')
-            ->pluck('post_id')
-            ->toArray();
-        foreach ($posts as $post) {
-            if (in_array($post->id, $likedIds)) {
-                $post->is_liked = true;
-            }
-        }
+        $posts = PostService::getPostsByAuthUser();
         return PostResource::collection($posts);
     }
 
     public function store(StoreRequest $request): PostResource|JsonResponse
     {
         $data = $request->validated();
-        try {
-            DB::beginTransaction();
-            $imageId = $data['image_id'] ?? null;
-            unset($data['image_id']);
-            $data['user_id'] = auth()->id();
-            $post = Post::create($data);
-            if (isset($imageId)) {
-                $this->processImage($post, $imageId);
-            }
-            PostImage::clearStorage();
-            DB::commit();
-        } catch (Exception $exception) {
-            DB::rollBack();
-            return response()->json([
-                'error' => $exception->getMessage()
-            ]);
-        }
-        return new PostResource($post);
+        $post = PostService::store($data);
+        return $post ? new PostResource($post) : response()->json([
+            'error' => 'Error to add post',
+        ]);
     }
 
     public function repost(RepostRequest $request, Post $post): void
     {
         $data = $request->validated();
-        $data['user_id'] = auth()->id();
-        $data['reposted_id'] = $post->id;
-        Post::create($data);
-    }
-
-    private function processImage(Post $post, int $imageId): void
-    {
-        $image = PostImage::find($imageId);
-        $image->update([
-            'post_id' => $post->id,
-        ]);
+        PostService::repost($post, $data);
     }
 
     public function toggleLike(Post $post): array
     {
-        $res = auth()->user()->likedPosts()->toggle($post->id);
-        $post = $post->fresh();
-        return [
-            'is_liked'    => count($res['attached'] ?? []) > 0,
-            'likes_count' => $post->likedUsers->count(),
-        ];
+        return PostService::toggleLike($post);
     }
 
     public function comment(Post $post, CommentRequest $request): CommentResource
     {
         $data = $request->validated();
-        $data['post_id'] = $post->id;
-        $data['user_id'] = auth()->id();
-        $comment = Comment::create($data);
+        $comment = CommentService::store($post, $data);
         return new CommentResource($comment);
     }
 
     public function commentList(Post $post): AnonymousResourceCollection
     {
-        $comments = $post->comments()->latest()->get();
+        $comments = CommentService::getByPost($post);
         return CommentResource::collection($comments);
     }
 }
