@@ -14,6 +14,12 @@
     <div class="w-96 mx-auto">
         <router-view></router-view>
     </div>
+    <div class="flex justify-between m-4 w-96 mx-auto">
+        <a target="_blank" href="https://laravel.com/">Laravel</a>
+        <a target="_blank" href="https://vuejs.org/">Vue</a>
+        <a target="_blank" href="http://laravel-internetshop/">Internetshop</a>
+        <a target="_blank" href="https://github.com/thealexander29/laravel-socialnetwork">Github</a>
+    </div>
 </template>
 
 <script>

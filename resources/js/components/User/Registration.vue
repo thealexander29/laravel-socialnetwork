@@ -1,37 +1,39 @@
 <template>
-    <div>
-        <input v-model="name"
-               type="text"
-               placeholder="name"
-               class="w-96 p-1 mb-2 border border-inherit rounded-lg"
+    <div class="mb-8 pb-8">
+        <div>
+            <input v-model="name"
+                   type="text"
+                   placeholder="name"
+                   class="w-96 p-1 mb-2 border border-inherit rounded-lg"
+            >
+        </div>
+        <div>
+            <input v-model="email"
+                   type="email"
+                   placeholder="email"
+                   class="w-96 p-1 mb-2 border border-inherit rounded-lg"
+            >
+        </div>
+        <div>
+            <input v-model="password"
+                   type="password"
+                   placeholder="password"
+                   class="w-96 p-1 mb-2 border border-inherit rounded-lg"
+            >
+        </div>
+        <div>
+            <input v-model="password_confirmation"
+                   type="password"
+                   placeholder="password_confirmation"
+                   class="w-96 p-1 mb-2 border border-inherit rounded-lg"
+            >
+        </div>
+        <input @click.prevent="register"
+               type="submit"
+               value="register"
+               class="block float-right mx-auto w-32 p-1 bg-sky-400 text-white rounded-lg"
         >
     </div>
-    <div>
-        <input v-model="email"
-               type="email"
-               placeholder="email"
-               class="w-96 p-1 mb-2 border border-inherit rounded-lg"
-        >
-    </div>
-    <div>
-        <input v-model="password"
-               type="password"
-               placeholder="password"
-               class="w-96 p-1 mb-2 border border-inherit rounded-lg"
-        >
-    </div>
-    <div>
-        <input v-model="password_confirmation"
-               type="password"
-               placeholder="password_confirmation"
-               class="w-96 p-1 mb-2 border border-inherit rounded-lg"
-        >
-    </div>
-    <input @click.prevent="register"
-           type="submit"
-           value="register"
-           class="block float-right mx-auto w-32 p-1 bg-sky-400 text-white rounded-lg"
-    >
 </template>
 
 <script>
