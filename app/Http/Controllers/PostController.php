@@ -30,10 +30,13 @@ class PostController extends Controller
         ]);
     }
 
-    public function repost(RepostRequest $request, Post $post): void
+    public function repost(RepostRequest $request, Post $post): JsonResponse
     {
         $data = $request->validated();
-        PostService::repost($post, $data);
+        $repost = PostService::repost($post, $data);
+        return response()->json([
+            'success' => empty($repost) === false,
+        ]);
     }
 
     public function toggleLike(Post $post): array

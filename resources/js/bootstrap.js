@@ -1,6 +1,5 @@
 import axios from 'axios';
 import router from "./router";
-import App from "./App.vue";
 
 axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 

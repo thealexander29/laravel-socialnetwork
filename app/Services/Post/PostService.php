@@ -49,9 +49,10 @@ class PostService implements PostServiceInterface
 
     public static function repost(Post $post, array $data): Post
     {
-        $data['user_id'] = auth()->id();
-        $data['reposted_id'] = $post->id;
-        return Post::query()->create($data);
+        return Post::query()->create(array_merge($data, [
+            'user_id'     => auth()->id(),
+            'reposted_id' => $post->id,
+        ]));
     }
 
     public static function getPostsByAuthUser(): Collection

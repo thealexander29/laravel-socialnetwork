@@ -1,46 +1,21 @@
 <template>
-    <div class="w-96 mx-auto">
-        <Stat :stats="stats"></Stat>
-        <div v-if="posts">
-            <h1 class="mb-8 pb-8 border-b border-gray-400">Posts</h1>
-            <Post v-for="post in posts" :post="post"></Post>
-        </div>
-    </div>
+    <UserStatComponent :userId="this.userId"></UserStatComponent>
+    <PostIndexComponent :userId="this.userId"></PostIndexComponent>
 </template>
 
 <script>
-import Post from "../../components/Post.vue";
-import Stat from "../../components/Stat.vue";
+import PostIndexComponent from "../../components/Post/Index.vue";
+import UserStatComponent from "../../components/User/Stat.vue";
 
 export default {
-    name: "Show",
+    name: 'UserShow',
     components: {
-        Post,
-        Stat
+        PostIndexComponent,
+        UserStatComponent
     },
     data() {
         return {
-            posts: [],
-            stats: [],
-            userId: this.$route.params.id
-        }
-    },
-    mounted() {
-        this.getPosts();
-        this.getStats();
-    },
-    methods: {
-        getStats() {
-            axios.post('/api/users/stats', {user_id: this.userId})
-            .then(res => {
-                this.stats = res.data.data;
-            })
-        },
-        getPosts() {
-            axios.get(`/api/users/${this.userId}/posts`)
-            .then(res => {
-                this.posts = res.data.data;
-            })
+            userId: this.$route.params.id,
         }
     }
 }
