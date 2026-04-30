@@ -23,10 +23,10 @@ class PostResource extends JsonResource
             'user'                    => new UserResource($this->user),
             'date'                    => $this->date,
             'is_liked'                => $this->is_liked ?? false,
-            'likes_count'             => $this->likedUsers->count(),
+            'likes_count'             => $this->likedUsers?->count() ?? 0,
             'reposted_post'           => new RepostedPostResource($this->repostedPost),
-            'comments_count'          => $this->comments_count,
-            'reposted_by_posts_count' => $this->reposted_by_posts_count,
+            'comments_count'          => $this->comments_count ?? 0,
+            'reposted_by_posts_count' => $this->reposted_by_posts_count ?? 0,
         ];
     }
 }

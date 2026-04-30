@@ -16,11 +16,11 @@ class RepostedPostResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'          => $this->id,
-            'title'       => $this->title,
-            'content'     => $this->content,
-            'image_url'   => $this->image?->url,
-            'user'        => new UserResource($this->user),
+            'id'        => $this->id,
+            'title'     => $this->title,
+            'content'   => $this->content,
+            'image_url' => $this->image?->url,
+            'user'      => new UserResource($this->user),
         ];
     }
 }

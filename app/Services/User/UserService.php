@@ -13,7 +13,7 @@ class UserService implements UserServiceInterface
     public static function getUsersWithoutAuthUser(): Collection
     {
         $users = User::query()->whereNot('id', auth()->id())->get();
-        $followingIds = SubscriberFollowing::where('subscriber_id', auth()->id())
+        $followingIds = SubscriberFollowing::query()->where('subscriber_id', auth()->id())
             ->get('following_id')
             ->pluck('following_id')
             ->toArray();
