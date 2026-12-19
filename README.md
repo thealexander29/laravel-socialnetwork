@@ -1,58 +1,145 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Social Network
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Социальная сеть, построенная на базе **Laravel 13** (backend) и **Vue 3** (frontend). Приложение предоставляет полноценный функционал социальных сетей: публикации, комментарии, лайки, репосты, подписки и аутентификация.
 
-## About Laravel
+## Стек технологий
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** Laravel 13, PHP 8.3, Laravel Sanctum (API-аутентификация)
+- **Frontend:** Vue 3 (Options API), Vue Router, Axios
+- **CSS:** Tailwind CSS
+- **База данных:** Eloquent ORM, миграции
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Функционал
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Пользователи
+- Регистрация и авторизация
+- Профили пользователей
+- Подписки на других пользователей (following/followers)
+- Статистика пользователей
 
-## Learning Laravel
+### Публикации
+- Создание постов с текстом и изображениями
+- Лента постов (все / свои / подписок)
+- Лайки и репосты
+- Комментарии (в том числе вложенные)
+- Хронологический порядок с относительным временем («2 часа назад»)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### API
+- RESTful API для всех операций
+- Аутентификация через Laravel Sanctum
+- CSRF-защита для web-маршрутов
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Структура проекта
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/      # Контроллеры (Post, User, PostImage)
+│   │   ├── Requests/         # Form Request валидация
+│   │   └── Resources/        # API Resources
+│   ├── Models/               # Eloquent модели
+│   │   ├── User.php          # Пользователи
+│   │   ├── Post.php          # Публикации
+│   │   ├── Comment.php       # Комментарии
+│   │   ├── PostImage.php     # Изображения постов
+│   │   ├── LikedPost.php     # Лайки
+│   │   └── SubscriberFollowing.php # Подписки
+│   └── Services/             # Бизнес-логика (Post, Comment, User, PostImage)
+├── resources/js/
+│   ├── components/           # Vue-компоненты
+│   │   ├── Post/             # Компоненты постов (Index, Show, Store, Comment, Repost)
+│   │   └── User/             # Компоненты пользователей (Index, Login, Registration, Stat)
+│   ├── views/                # Страницы-обёртки
+│   └── router/               # Vue Router конфигурация
+├── routes/
+│   ├── api.php               # API-маршруты (требуют аутентификации)
+│   ├── web.php               # Web-маршруты (сессия + CSRF)
+│   └── console.php           # Artisan команды
+├── database/
+│   ├── migrations/           # Миграции БД
+│   ├── factories/            # Фабрики для тестирования
+│   └── seeders/              # Сидеры
+└── tests/                    # PHPUnit тесты
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## API endpoints
 
-## Contributing
+Все API-маршруты требуют аутентификации (Sanctum):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Метод | Endpoint | Описание |
+|-------|----------|----------|
+| `GET` | `/api/users` | Список пользователей |
+| `GET` | `/api/users/{user}/posts` | Посты пользователя |
+| `POST` | `/api/users/{user}/toggle_following` | Подписаться/отписаться |
+| `GET` | `/api/users/following_posts` | Посты подписок |
+| `POST` | `/api/users/stats` | Статистика пользователя |
+| `GET` | `/api/posts` | Лента постов |
+| `POST` | `/api/posts` | Создать пост |
+| `POST` | `/api/posts/{post}/toggle_like` | Поставить/убрать лайк |
+| `POST` | `/api/posts/{post}/repost` | Репост |
+| `POST` | `/api/posts/{post}/comment` | Добавить комментарий |
+| `GET` | `/api/posts/{post}/comment` | Список комментариев |
+| `POST` | `/api/post_images` | Загрузить изображение |
 
-## Code of Conduct
+## Установка
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Требования
 
-## Security Vulnerabilities
+- PHP 8.3+
+- Composer
+- Node.js & npm
+- База данных (MySQL / PostgreSQL)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Шаги
 
-## License
+```bash
+# Клонировать репозиторий
+git clone <repo-url>
+cd laravel-socialnetwork
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Установить PHP-зависимости
+composer install
+
+# Скопировать .env и сгенерировать ключ
+cp .env.example .env
+php artisan key:generate
+
+# Настроить базу данных в .env
+
+# Запустить миграции
+php artisan migrate
+
+# Установить JS-зависимости и собрать фронтенд
+npm install
+npm run build
+
+# Запустить dev-сервер
+npm run dev
+```
+
+## Разработка
+
+```bash
+# Запустить все серверы (Laravel + Queue + Vite)
+npm run dev
+
+# Запустить тесты
+npm run test
+
+# Собрать для продакшена
+npm run build
+```
+
+## Архитектура
+
+### Backend (Laravel 13)
+
+Проект использует новую структуру Laravel 13 с `bootstrap/app.php` вместо Kernel. Бизнес-логика вынесена в сервисы (`app/Services/`), контроллеры отвечают только за HTTP-взаимодействие. Валидация через Form Request, ответы API трансформируются через API Resources.
+
+### Frontend (Vue 3)
+
+Frontend построен на Options API с Vue Router для навигации. Используется паттерн Views + Components: страницы-обёртки в `views/` рендерят бизнес-компоненты из `components/`. Axios используется для взаимодействия с API, токен авторизации хранится в `localStorage`.
+
+## Лицензия
+
+MIT
